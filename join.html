@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Log in or register | Blood Donor Finder</title>
+<meta name="description" content="Find verified, consenting blood donors by blood group and area. Belagavi first.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="join"><div id="nav"></div><main class="wrap" id="main">
+<div class="tabs"><a href="#login">Log in</a><a href="#register">Register</a></div>
+<form id="login" class="panel form"><h1>Log in</h1>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password<input type="password" name="password" required autocomplete="current-password"></label>
+<button class="btn" type="submit">Log in</button></form>
+<form id="reg" class="panel form" hidden><h1>Register</h1>
+<fieldset class="row"><legend>I want to</legend><label class="inl"><input type="radio" name="role" value="donor" checked> Donate blood</label><label class="inl"><input type="radio" name="role" value="seeker"> Find blood for a patient</label></fieldset>
+<label>Full name<input name="full_name" required minlength="2" maxlength="80" autocomplete="name"></label>
+<label>Mobile (10 digits)<input name="phone" required pattern="[6-9][0-9]{9}" inputmode="numeric" autocomplete="tel-national"></label>
+<label>Email<input type="email" name="email" required autocomplete="email"></label>
+<label>Password (8+ characters)<input type="password" name="password" required minlength="8" autocomplete="new-password"></label>
+<fieldset id="donorf" class="form"><legend>Donor details</legend>
+<label>Blood group<select name="blood_group" data-bg required></select></label>
+<label>Gender (sets the 90 or 120 day gap)<select name="gender" required><option value="">Select</option><option value="male">Male</option><option value="female">Female</option><option value="other">Other</option></select></label>
+<label>Date of birth (18 to 65)<input type="date" name="dob" required></label>
+<label>District<input name="district" value="Belagavi" required maxlength="40"></label>
+<label>Area<input name="area" required maxlength="40" placeholder="Tilakwadi"></label>
+<label>Last blood donation (leave empty if never)<input type="date" name="last_donation_date" id="ld"></label>
+<label class="inl"><input type="checkbox" name="contact_consent" required> Logged-in users may see my phone number when they search for my blood group.</label></fieldset>
+<button class="btn" type="submit">Create account</button></form>
+</main><div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>

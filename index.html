@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Find a blood donor | Blood Donor Finder</title>
+<meta name="description" content="Find verified, consenting blood donors by blood group and area. Belagavi first.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="home"><div id="nav"></div><main class="wrap" id="main">
+<section class="hero" id="find">
+<div><h1>Find a blood donor near you.</h1>
+<p class="lead">Approved, consenting donors in Belagavi, searchable by blood group and area. Donors who gave blood too recently are hidden, so you don't waste calls.</p>
+<p class="mute">A matching group is only a starting point. The hospital's blood bank does the testing and crossmatching.</p></div>
+<form id="sform" class="panel" novalidate>
+<p class="lab" id="gl">Blood group needed</p>
+<div id="tiles" class="tiles" role="radiogroup" aria-labelledby="gl"></div>
+<label>District<input name="district" value="Belagavi" maxlength="40"></label>
+<label>Area (optional)<input name="area" placeholder="Tilakwadi" maxlength="40"></label>
+<button class="btn" type="submit">Search donors</button></form></section>
+<section id="results" aria-live="polite"></section>
+<section id="requests"><h2>Open blood requests</h2><div id="reqs" class="grid"></div></section>
+<section><h2>On this platform right now</h2><div id="stats" class="stats"></div></section>
+<section><h2>How it works</h2><ol class="steps"><li><b>Donors register.</b> They give blood group, area and last donation date.</li><li><b>An admin calls and approves.</b> Only approved donors appear in search.</li><li><b>You search and call.</b> Phone numbers show only for donors who agreed, to logged-in users, and every reveal is logged.</li></ol></section>
+</main><div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>

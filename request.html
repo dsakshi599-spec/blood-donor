@@ -1,0 +1,23 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Post a blood request | Blood Donor Finder</title>
+<meta name="description" content="Find verified, consenting blood donors by blood group and area. Belagavi first.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Public+Sans:wght@400;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head>
+<body data-page="request"><div id="nav"></div><main class="wrap" id="main">
+<form id="rform" class="panel form"><h1>Post a blood request</h1>
+<p class="mute">Requests go live only after an admin verifies them. Max 3 per day. For an emergency, also call the hospital blood bank now.</p>
+<label>Patient name<input name="patient_name" required maxlength="80"></label>
+<label>Blood group<select name="blood_group" data-bg required></select></label>
+<label>Units needed<input type="number" name="units" min="1" max="10" value="1" required></label>
+<label>Hospital<input name="hospital" required maxlength="100"></label>
+<label>District<input name="district" value="Belagavi" required maxlength="40"></label>
+<label>Needed by<input type="date" name="required_date" id="rd" required></label>
+<label>Your mobile (10 digits)<input name="contact_phone" required pattern="[6-9][0-9]{9}" inputmode="numeric"></label>
+<label>Urgency<select name="urgency"><option value="urgent">Urgent (within 24 hours)</option><option value="planned">Planned</option></select></label>
+<label>Note (optional)<textarea name="note" maxlength="300" rows="3"></textarea></label>
+<button class="btn" type="submit">Submit request</button></form>
+</main><div id="foot"></div>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2.45.4/dist/umd/supabase.js"></script>
+<script src="config.js"></script><script src="app.js"></script></body></html>
