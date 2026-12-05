@@ -1,4 +1,8 @@
--- Blood Donor Finder: run once in Supabase SQL Editor. All objects prefixed bd_ so they
+-- Re-runnable: removes any earlier bd_ objects first (only bd_ ones). Deletes bd_ data, never other apps.
+drop trigger if exists bd_on_signup on auth.users;
+drop table if exists bd_contact_log,bd_admin_logs,bd_requests,bd_donors,bd_profiles cascade;
+drop function if exists bd_new_user(),bd_req_guard(),bd_is_admin(),bd_search_donors(text,text,text),bd_active_requests(),bd_public_stats(),bd_reveal_donor_contact(uuid),bd_reveal_request_contact(uuid),bd_admin_set_donor(uuid,text),bd_admin_set_request(uuid,text) cascade;
+-- Blood Donor Finder: run in Supabase SQL Editor. All objects prefixed bd_ so they
 -- cannot collide with other apps sharing the same Supabase project.
 create table bd_profiles(id uuid primary key references auth.users on delete cascade,
  full_name text not null check(length(trim(full_name)) between 2 and 80),
@@ -130,3 +134,5 @@ grant execute on function bd_search_donors(text,text,text),bd_active_requests(),
 grant execute on function bd_reveal_donor_contact(uuid),bd_reveal_request_contact(uuid),bd_admin_set_donor(uuid,text),bd_admin_set_request(uuid,text),bd_is_admin() to authenticated;
 -- Make yourself admin AFTER registering on the site (replace the email):
 -- update bd_profiles set role='admin' where id=(select id from auth.users where email='you@example.com');
+-- Tell the API to see the new functions immediately (fixes 'not found in the schema cache')
+notify pgrst,'reload schema';
